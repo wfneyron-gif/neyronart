@@ -1,0 +1,33 @@
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Отдаём только изображения; любые другие файлы закрыты.
+<IfModule mod_authz_core.c>
+    Require all denied
+    <FilesMatch "(?i)^[A-Za-z0-9._-]+\.(webp|jpe?g|png|gif|avif)$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+    <FilesMatch "(?i)^[A-Za-z0-9._-]+\.(webp|jpe?g|png|gif|avif)$">
+        Allow from all
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

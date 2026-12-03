@@ -1,0 +1,56 @@
+# Публикация на GitHub Pages (подкаталог /neyronart/).
+# Переход на свой домен:
+#   1. SITE_URL=https://domain.ru/ и ALLOW_INDEX=true в env шага сборки ниже;
+#   2. создать файл public/CNAME с одной строкой: domain.ru;
+#   3. в Settings -> Pages указать Custom domain и включить Enforce HTTPS.
+# Пока ALLOW_INDEX=false, сайт закрыт от индексации: реальную защиту даёт meta robots noindex, nofollow в index.html.
+# robots.txt и sitemap.xml лежат в /neyronart/, а краулеры читают только корень хоста, поэтому на проектном Pages
+# (github.io/neyronart/) они не действуют; sitemap.xml в этом режиме в dist не создаётся.
+# Полноценная индексация (ALLOW_INDEX=true, canonical, JSON-LD, Sitemap) рассчитана на свой домен в корне:
+# на проектном Pages включать её не нужно, иначе канонический адрес окажется на github.io.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://wfneyron-gif.github.io/neyronart/
+          ALLOW_INDEX: "false"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

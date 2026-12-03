@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+*.zip
+data/
+.env*
+SECRETS*
+.DS_Store
+.claude/settings.local.json
+*.log
+*.tmp
+*.swp
+.vite/
