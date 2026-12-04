@@ -18,7 +18,7 @@
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
 
 * { box-sizing: border-box; }
-html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+html { background: var(--c0); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -35,7 +35,7 @@ ul { padding: 0; list-style: none; }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
 .bg {
-  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0;
+  position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none;
   -webkit-transform: translateZ(0); transform: translateZ(0);
   background: linear-gradient(165deg, var(--c0) 0%, var(--c1) 55%, var(--c2) 100%);
 }
