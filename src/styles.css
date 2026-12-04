@@ -173,11 +173,15 @@ main, .foot { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); marg
   .case.flip .case-text { order: 0; }
   .case-text p:not(.meta) { max-width: none; }
 }
+@media (min-width: 641px) and (max-width: 1024px) {
+  .phone { right: 0; width: 22%; }
+}
 @media (max-width: 640px) {
   .skills { grid-template-columns: minmax(0, 1fr); }
   .top nav a { font-size: 12px; }
   .section-title { flex-direction: column; gap: 10px; }
-  .mock { padding-bottom: 12%; }
+  .mock { padding-bottom: 4%; }
+  .laptop .shot { padding-top: 47%; }
   .phone { width: 28%; right: 0; }
   .btn { width: 100%; }
   .actions { flex-direction: column; }
