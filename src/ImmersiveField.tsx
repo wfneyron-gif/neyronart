@@ -21,9 +21,10 @@ export function ImmersiveField() {
 
     const layout = (): boolean => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
-      // Размер задаёт CSS (100% x 100lvh): на iOS innerHeight прыгает при сворачивании адресной строки, lvh стабилен.
+      // Высота берётся с запасом: на мобильных вьюпорт при скролле выше начального innerHeight (адресная строка сворачивается).
       w = canvas.clientWidth
-      h = canvas.clientHeight
+      h = Math.max(window.innerHeight, document.documentElement.clientHeight, window.screen?.height || 0)
+      canvas.style.height = `${h}px`
       if (!w || !h) return false
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
@@ -119,7 +120,7 @@ export function ImmersiveField() {
       wake()
     }
     const onResize = () => {
-      if (w && w === canvas.clientWidth && h === canvas.clientHeight && dpr === Math.min(window.devicePixelRatio || 1, 2)) return
+      if (w && w === canvas.clientWidth && dpr === Math.min(window.devicePixelRatio || 1, 2)) return
       if (!layout()) return
       draw()
       wake()
